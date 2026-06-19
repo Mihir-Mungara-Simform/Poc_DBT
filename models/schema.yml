@@ -1,0 +1,54 @@
+# models/schema.yml
+version: 2
+
+models:
+  - name: fct_flights
+    description: "Cleaned, enriched flight records — base fact table"
+
+    columns:
+      - name: hex
+        tests:
+          - not_null
+
+      - name: snapshot_ts
+        tests:
+          - not_null
+
+      - name: latitude
+        tests:
+          - not_null
+
+      - name: longitude
+        tests:
+          - not_null
+
+      - name: flight_phase
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - Ground/Taxi
+                  - Climb/Descent
+                  - Cruise
+                  - Unknown
+
+      - name: vertical_trend
+        tests:
+          - accepted_values:
+              arguments:
+                values:
+                  - Climbing
+                  - Descending
+                  - Level
+                  - Unknown
+
+  - name: fct_airspace_density
+
+    columns:
+      - name: aircraft_count
+        tests:
+          - not_null
+
+      - name: grid_cell
+        tests:
+          - not_null

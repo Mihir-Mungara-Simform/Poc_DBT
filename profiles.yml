@@ -1,0 +1,18 @@
+user:
+  outputs:
+    default:
+      account: VXEBRBF-TVC25310
+      auth_type: password
+      client_session_keep_alive: false
+      connect_retries: 3
+      connect_timeout: 30
+      database: FLIGHT_DB
+      password: '@MihirMungara1973'
+      retry_on_database_errors: true
+      role: ACCOUNTADMIN
+      schema: STAGING
+      threads: 4
+      type: snowflake
+      user: Mihir
+      warehouse: FLIGHT_WH
+  target: default

@@ -1,0 +1,32 @@
+sources:
+  - name: staging
+    database: FLIGHT_DB
+    schema: STAGING
+    tables:
+      - name: stg_flights
+        description: "Bronze→Silver ingested flight records from Airplanes.live"
+        config:
+          loaded_at_field: snapshot_ts
+          freshness:
+            warn_after:
+              count: 10
+              period: minute
+            error_after:
+              count: 20
+              period: minute
+        columns:
+          - name: hex
+            tests: [not_null]
+          - name: snapshot_ts
+            tests: [not_null]
+          - name: latitude
+            tests: [not_null]
+          - name: longitude
+            tests: [not_null]
+
+  - name: reference
+    database: FLIGHT_DB
+    schema: STAGING
+    tables:
+      - name: dim_airports
+      - name: dim_regions

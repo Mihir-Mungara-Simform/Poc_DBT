@@ -1,0 +1,15 @@
+name: flight_telemetry
+version: '1.0.0'
+config-version: 2
+
+profile: default
+
+model-paths: ["models"]
+seed-paths:  ["seeds"]
+test-paths:  ["tests"]
+
+models:
+  flight_telemetry:
+    gold:
+      +schema:   gold
+      +database: FLIGHT_DB
